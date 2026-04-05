@@ -1,50 +1,50 @@
-# Welcome to your Expo app 👋
+# 📱 CRUD-ReactNative: Product Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng quản lý sản phẩm đa nền tảng (Android/iOS/Web) được phát triển bằng React Native (Expo). App hỗ trợ đồng bộ dữ liệu theo thời gian thực (Real-time) và xử lý hình ảnh tối ưu thông qua Cloudinary.
 
-## Get started
+## 🚀 Tính năng nổi bật
 
-1. Install dependencies
+* **Xác thực người dùng:** Đăng nhập an toàn với Firebase Authentication. Luồng Navigation được bảo vệ chặt chẽ dựa trên trạng thái đăng nhập.
+* **Quản lý sản phẩm (CRUD):** Thêm, xem, sửa, xóa sản phẩm trực tiếp với Firestore Database.
+* **Xử lý hình ảnh:** Tích hợp Cloudinary API để tải lên hình ảnh từ thiết bị thông qua chuỗi Base64 (Unsigned Upload).
+* **Tìm kiếm & Điều hướng:**
+  * Tìm kiếm bao quát theo Tên hoặc Phân loại sản phẩm.
+  * Lọc nhanh theo các mốc giá (Dưới 100k, 100k-500k, Trên 500k).
+* **Sắp xếp:** Hỗ trợ sắp xếp giá tăng/giảm dần bằng thuật toán xử lý Local State.
+* **Thống kê Real-time:** Bảng điều khiển tự động tính toán tổng số lượng, tổng giá trị tồn kho và phân bổ số lượng theo từng danh mục ngay khi có thay đổi dữ liệu.
 
-   ```bash
-   npm install
-   ```
+## 🛠 Tech Stack
 
-2. Start the app
+| Thành phần | Công nghệ / Thư viện | Vai trò |
+| :--- | :--- | :--- |
+| **Framework** | React Native (Expo) | Xây dựng giao diện UI/UX đa nền tảng. |
+| **Backend/BaaS** | Firebase (Auth, Firestore)| Quản lý User và Cơ sở dữ liệu NoSQL Real-time. |
+| **Lưu trữ ảnh** | Cloudinary API | Cloud Storage chuyên dụng để lưu trữ và phân phối ảnh. |
+| **Navigation** | React Navigation | Quản lý luồng chuyển màn hình (Nested Stack & Bottom Tabs). |
+| **State Management**| Zustand | Quản lý Global State (Trạng thái Auth của User). |
 
-   ```bash
-   npx expo start
-   ```
+## ⚙️ Hướng dẫn cài đặt (Step-by-step)
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+**Bước 1: Clone dự án**
 ```bash
-npm run reset-project
-```
+git clone <link-repo-github-cua-nhi>
+cd CRUD-reactnative
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**Bước 2: Cài đặt thư viện phụ thuộc**
+```bash
+npm install
 
-## Learn more
+**Bước 3: Thiết lập Cấu hình API**
+* Dự án yêu cầu các keys cấu hình từ Firebase và Cloudinary. Bạn cần tự tạo các Project tương ứng và cập nhật thông tin vào 2 file sau:
 
-To learn more about developing your project with Expo, look at the following resources:
+* Firebase: Cập nhật file src/services/firebaseConfig.js với firebaseConfig của bạn (Nhớ bật Authentication Email/Password và Firestore).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+* Cloudinary: Cập nhật CLOUD_NAME và UPLOAD_PRESET vào file src/services/cloudinaryConfig.js.
 
-## Join the community
+**Bước 4: Khởi chạy ứng dụng**
+```bash
+# Khởi chạy trên Web Browser
+npx expo start -w
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Khởi chạy trên Android Emulator
+npx expo start -a
